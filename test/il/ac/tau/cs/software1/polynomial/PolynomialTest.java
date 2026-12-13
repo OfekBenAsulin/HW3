@@ -65,6 +65,54 @@ class PolynomialTest {
 
     /*  custom test methods */
     @Test
+void q3_addsCompleteCancellationYieldsZeroPolynomial() {
+    Polynomial p = new Polynomial(new double[]{1.0, -2.0, 3.0});
+    Polynomial negP = new Polynomial(new double[]{-1.0, 2.0, -3.0});
+
+    Polynomial sum = p.adds(negP);
+    assertEquals(0, sum.getDegree());
+    assertCoefficients(sum, 0.0);
+}
+
+@Test
+void q3_addsMultipleTopTermsCancelOut() {
+    // (5 + 2x + 3x^2 + 4x^3) + (-3x^2 - 4x^3) = 5 + 2x (degree drops from 3 to 1)
+    Polynomial p1 = new Polynomial(new double[]{5.0, 2.0, 3.0, 4.0});
+    Polynomial p2 = new Polynomial(new double[]{0.0, 0.0, -3.0, -4.0});
+
+    Polynomial sum = p1.adds(p2);
+    assertEquals(1, sum.getDegree());
+    assertCoefficients(sum, 5.0, 2.0);
+}
+
+@Test
+void q3_addsWithZeroPolynomial() {
+    Polynomial p = new Polynomial(new double[]{2.0, 0.0, 4.0});
+    Polynomial zero = new Polynomial();
+
+    assertCoefficients(p.adds(zero), 2.0, 0.0, 4.0);
+    assertEquals(2, p.adds(zero).getDegree());
+
+    assertCoefficients(zero.adds(p), 2.0, 0.0, 4.0);
+    assertEquals(2, zero.adds(p).getDegree());
+}
+
+@Test
+void q3_multiplyNegativeAndZeroEdgeCases() {
+    Polynomial p = new Polynomial(new double[]{2.0, -3.0, 4.0});
+    Polynomial zero = new Polynomial();
+
+    // Negative scalar
+    Polynomial neg = p.multiply(-1.5);
+    assertCoefficients(neg, -3.0, 4.5, -6.0);
+    assertEquals(2, neg.getDegree());
+
+    // Multiplying zero polynomial by a non-zero scalar stays zero polynomial
+    Polynomial stillZero = zero.multiply(5.0);
+    assertCoefficients(stillZero, 0.0);
+    assertEquals(0, stillZero.getDegree());
+}
+    @Test
     void q1_defaultConstructorCreatesZeroPolynomial() {
         Polynomial p1 = new Polynomial();
         assertEquals(0, p1.getDegree());
