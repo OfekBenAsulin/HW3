@@ -406,7 +406,28 @@ void q5_derivativeOfLinearPolynomialIsConstant() {
     assertEquals(0, deriv.getDegree());
     assertCoefficients(deriv, -4.5);
 }
+@Test
+void q6_localMaximumAndInflectionPoint() {
+    // Local maximum: p(x) = -x^2 + 4x - 1 -> p'(x) = -2x + 4, p''(x) = -2
+    Polynomial maxParabola = new Polynomial(new double[]{-1.0, 4.0, -1.0});
+    assertTrue(maxParabola.isExtrema(2.0));
+    assertFalse(maxParabola.isExtrema(0.0));
 
+    // Inflection point: p(x) = x^3 -> p'(0) = 0, p''(0) = 0 (not an extremum)
+    Polynomial cubic = new Polynomial(new double[]{0.0, 0.0, 0.0, 1.0});
+    assertFalse(cubic.isExtrema(0.0));
+    assertFalse(cubic.isExtrema(1.0));
+}
+
+@Test
+void q6_constantAndZeroPolynomialsHaveNoExtrema() {
+    Polynomial constant = new Polynomial(new double[]{5.0});
+    assertFalse(constant.isExtrema(0.0));
+    assertFalse(constant.isExtrema(3.0));
+
+    Polynomial zero = new Polynomial();
+    assertFalse(zero.isExtrema(0.0));
+}
     // ------------------------------------------------------------ Question 6
 
     @Test
