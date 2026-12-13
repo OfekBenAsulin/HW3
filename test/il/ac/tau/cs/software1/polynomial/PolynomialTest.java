@@ -224,6 +224,42 @@ void q2_setCoefficientOnZeroPolynomial() {
     assertEquals(3, p.getDegree());
     assertCoefficients(p, 7.5, 0.0, 0.0, -2.0);
 }
+@Test
+void q4_computeConstantAndZeroPolynomials() {
+    Polynomial constant = new Polynomial(new double[]{7.5});
+    assertEquals(7.5, constant.computePolynomial(0.0), EPSILON);
+    assertEquals(7.5, constant.computePolynomial(42.0), EPSILON);
+    assertEquals(7.5, constant.computePolynomial(-10.5), EPSILON);
+
+    Polynomial zero = new Polynomial();
+    assertEquals(0.0, zero.computePolynomial(0.0), EPSILON);
+    assertEquals(0.0, zero.computePolynomial(-5.0), EPSILON);
+}
+
+@Test
+void q4_computeHigherDegreeAndRootEvaluation() {
+    // p(x) = -6 + 11x - 6x^2 + x^3 = (x - 1)(x - 2)(x - 3)
+    Polynomial p = new Polynomial(new double[]{-6.0, 11.0, -6.0, 1.0});
+
+    // Roots evaluate to 0
+    assertEquals(0.0, p.computePolynomial(1.0), EPSILON);
+    assertEquals(0.0, p.computePolynomial(2.0), EPSILON);
+    assertEquals(0.0, p.computePolynomial(3.0), EPSILON);
+
+    // Negative x with odd powers: (-2 - 1)(-2 - 2)(-2 - 3) = (-3)(-4)(-5) = -60.0
+    assertEquals(-60.0, p.computePolynomial(-2.0), EPSILON);
+}
+
+@Test
+void q4_computeWithInternalZeroCoefficients() {
+    // p(x) = 2 + 0x + 0x^2 - 4x^3 + 0x^4 + x^5
+    Polynomial sparse = new Polynomial(new double[]{2.0, 0.0, 0.0, -4.0, 0.0, 1.0});
+
+    // At x = 2.0: 2 - 4(8) + 32 = 2.0
+    assertEquals(2.0, sparse.computePolynomial(2.0), EPSILON);
+    // At x = -2.0: 2 - 4(-8) + (-32) = 2.0
+    assertEquals(2.0, sparse.computePolynomial(-2.0), EPSILON);
+}
 
     // ------------------------------------------------------------ Question 2
 

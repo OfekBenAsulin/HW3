@@ -119,8 +119,11 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double result = 0.0;
+		for(int i = degree; i >= 0; i--) {
+			result = result * x + coefficients[i];// for each iter, load the coefficient and multiply the result by x, so it builds the polynomial in reverse order
+		}
+		return result;
 	}
 
 	/*
