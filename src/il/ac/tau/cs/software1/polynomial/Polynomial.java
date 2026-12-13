@@ -23,13 +23,17 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		for(int i = coefficients.length - 1; i > 0; i--) {
+		for(int i = coefficients.length - 1; i >= 0; i--) {
 			if(coefficients[i] != 0) {
 				degree = i;
 				this.coefficients = new double[i+1];
 				System.arraycopy(coefficients, 0, this.coefficients, 0, i+1);
 				break;
 			}
+		}
+		if(this.coefficients == null) {
+			this.coefficients = new double[]{0.0};
+			degree = 0;
 		}
 	}
 
