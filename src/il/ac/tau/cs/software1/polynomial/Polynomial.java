@@ -65,7 +65,6 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		public void setCoefficient(int n, double c) {
 		if(n > degree) {
 			if(c == 0.0) {
 				return;
@@ -87,7 +86,6 @@ public class Polynomial {
 				coefficients = newCoefficients;
 			}
 		}
-	}
 	}
 
 	/*
