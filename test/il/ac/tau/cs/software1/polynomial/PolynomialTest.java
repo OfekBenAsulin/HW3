@@ -63,6 +63,72 @@ class PolynomialTest {
         assertEquals(2.0, p.getCoefficient(1), EPSILON);
     }
 
+    /*  custom test methods */
+    @Test
+    void q1_defaultConstructorCreatesZeroPolynomial() {
+        Polynomial p1 = new Polynomial();
+        assertEquals(0, p1.getDegree());
+        assertEquals(0.0, p1.getCoefficient(0));
+        assertEquals(0.0, p1.getCoefficient(5));
+    }
+
+    @Test
+    void q1_arrayConstructorAndGetters() {
+        // p2 = 1 + 2x + 3x^2
+        Polynomial p2 = new Polynomial(new double[]{1.0, 2.0, 3.0});
+        assertEquals(2, p2.getDegree());
+        assertEquals(1.0, p2.getCoefficient(0));
+        assertEquals(2.0, p2.getCoefficient(1));
+        assertEquals(3.0, p2.getCoefficient(2));
+        // Beyond degree must return 0.0
+        assertEquals(0.0, p2.getCoefficient(3));
+        assertEquals(0.0, p2.getCoefficient(7));
+    }
+
+    @Test
+    void q1_trailingZerosIgnoredInDegree() {
+        // 4 + 5x + 0x^2 + 0x^3 -> degree should be 1
+        Polynomial p = new Polynomial(new double[]{4.0, 5.0, 0.0, 0.0});
+        assertEquals(1, p.getDegree());
+        assertEquals(4.0, p.getCoefficient(0));
+        assertEquals(5.0, p.getCoefficient(1));
+        assertEquals(0.0, p.getCoefficient(2));
+        assertEquals(0.0, p.getCoefficient(3));
+    }
+
+    @Test
+    void q1_constantAndZeroArrayPolynomials() {
+        // Non-zero constant (single cell)
+        Polynomial c1 = new Polynomial(new double[]{5.0});
+        assertEquals(0, c1.getDegree());
+        assertEquals(5.0, c1.getCoefficient(0));
+        assertEquals(0.0, c1.getCoefficient(1));
+
+        // Non-zero constant with trailing zeros
+        Polynomial c2 = new Polynomial(new double[]{5.0, 0.0, 0.0});
+        assertEquals(0, c2.getDegree());
+        assertEquals(5.0, c2.getCoefficient(0));
+        assertEquals(0.0, c2.getCoefficient(2));
+
+        // Zero polynomial from array of zeros
+        Polynomial zeroArr = new Polynomial(new double[]{0.0, 0.0, 0.0});
+        assertEquals(0, zeroArr.getDegree());
+        assertEquals(0.0, zeroArr.getCoefficient(0));
+        assertEquals(0.0, zeroArr.getCoefficient(1));
+    }
+
+    @Test
+    void q1_negativeAndZeroInternalCoefficients() {
+        // -2 + 0x - 4.5x^2 + 0x^3 -> degree 2
+        Polynomial p = new Polynomial(new double[]{-2.0, 0.0, -4.5, 0.0});
+        assertEquals(2, p.getDegree());
+        assertEquals(-2.0, p.getCoefficient(0));
+        assertEquals(0.0, p.getCoefficient(1));
+        assertEquals(-4.5, p.getCoefficient(2));
+        assertEquals(0.0, p.getCoefficient(3));
+    }
+
+
     // ------------------------------------------------------------ Question 2
 
     @Test
