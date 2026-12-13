@@ -3,11 +3,11 @@ package il.ac.tau.cs.software1.riddle.c;
 /**
  * Question 9: change only the signatures of the methods and the declarations of the fields.
  * Do not change the code inside the methods, the names of the methods, or the value of k.
- */
+ */ 
 public class A {
 	
-	private int k = 1;
-	private int l;
+	private static int k = 1;
+	private static int l;
 	
 	public A(int l) {
 		this.l=l;
@@ -21,7 +21,7 @@ public class A {
 		return l;
 	}
 
-	public int getFirst() {
+	public static int getFirst() {
 		System.out.println("001");
 		return 1;
 	}
@@ -31,27 +31,27 @@ public class A {
 		return -10;
 	}
 
-	private static double getSecond() {
+	public static double getSecond() {
 		System.out.println("003");
 		return 1;
 	}
 	
-	public static int getSecond(int i) {
+	public int getSecond(int i) {
 		System.out.println("004");
 		return l+i;
 	}
 
-	public int getThird() {
+	private static int getThird(int l) {
 		System.out.println("005");
 		return l;
 	}
 
-	public short getThird(int i) {
+	public static int getThird() {
 		System.out.println("006");
 		return k;
 	}
 	
-	private static int getForth() {
+	public static int getForth() {
 		System.out.println("007");
 		return getForth(0);
 	}
