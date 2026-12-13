@@ -356,6 +356,56 @@ void q4_computeWithInternalZeroCoefficients() {
         assertEquals(0, derivative.getDegree());
         assertEquals(0.0, derivative.getCoefficient(0), EPSILON);
     }
+    /*  custom */
+    @Test
+void q5_derivativeOfZeroPolynomial() {
+    Polynomial zero = new Polynomial();
+    Polynomial deriv = zero.getFirstDerivation();
+
+    assertEquals(0, deriv.getDegree());
+    assertCoefficients(deriv, 0.0);
+}
+
+@Test
+void q5_higherDegreeAndRepeatedDerivatives() {
+    // p(x) = 4 - 3x + 0x^2 + 2x^3 - 5x^4
+    Polynomial p = new Polynomial(new double[]{4.0, -3.0, 0.0, 2.0, -5.0});
+
+    // p'(x) = -3 + 0x + 6x^2 - 20x^3
+    Polynomial first = p.getFirstDerivation();
+    assertEquals(3, first.getDegree());
+    assertCoefficients(first, -3.0, 0.0, 6.0, -20.0);
+
+    // p''(x) = 0 + 12x - 60x^2
+    Polynomial second = first.getFirstDerivation();
+    assertEquals(2, second.getDegree());
+    assertCoefficients(second, 0.0, 12.0, -60.0);
+
+    // p'''(x) = 12 - 120x
+    Polynomial third = second.getFirstDerivation();
+    assertEquals(1, third.getDegree());
+    assertCoefficients(third, 12.0, -120.0);
+
+    // p^(4)(x) = -120 (constant)
+    Polynomial fourth = third.getFirstDerivation();
+    assertEquals(0, fourth.getDegree());
+    assertCoefficients(fourth, -120.0);
+
+    // p^(5)(x) = 0 (zero polynomial)
+    Polynomial fifth = fourth.getFirstDerivation();
+    assertEquals(0, fifth.getDegree());
+    assertCoefficients(fifth, 0.0);
+}
+
+@Test
+void q5_derivativeOfLinearPolynomialIsConstant() {
+    // 10 - 4.5x -> -4.5
+    Polynomial linear = new Polynomial(new double[]{10.0, -4.5});
+    Polynomial deriv = linear.getFirstDerivation();
+
+    assertEquals(0, deriv.getDegree());
+    assertCoefficients(deriv, -4.5);
+}
 
     // ------------------------------------------------------------ Question 6
 
