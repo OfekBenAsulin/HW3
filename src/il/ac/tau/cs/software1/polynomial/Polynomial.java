@@ -65,7 +65,27 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if(n > degree) {
+			if(c == 0.0) {
+				return;
+			}
+			double[] newCoefficients = new double[n+1];
+			System.arraycopy(coefficients, 0, newCoefficients, 0, coefficients.length);
+			coefficients = newCoefficients;
+			coefficients[n] = c;
+			degree = n;
+		}
+		else{
+			coefficients[n] = c;
+			if(n == degree && c == 0.0) {
+				while(degree > 0 && coefficients[degree] == 0.0) {
+					degree--;
+				}
+				double[] newCoefficients = new double[degree+1];
+				System.arraycopy(coefficients, 0, newCoefficients, 0, degree+1);
+				coefficients = newCoefficients;
+			}
+		}
 	}
 
 	/*

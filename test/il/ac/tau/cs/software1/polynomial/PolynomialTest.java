@@ -127,7 +127,55 @@ class PolynomialTest {
         assertEquals(-4.5, p.getCoefficient(2));
         assertEquals(0.0, p.getCoefficient(3));
     }
+    @Test
+void q2_setZeroBeyondDegreeDoesNotChangePolynomial() {
+    Polynomial p = new Polynomial(new double[]{1.0, 2.0, 3.0});
 
+    p.setCoefficient(10, 0.0); // n > degree and c == 0
+    assertCoefficients(p, 1.0, 2.0, 3.0);
+    assertEquals(2, p.getDegree());
+    assertEquals(0.0, p.getCoefficient(10));
+}
+
+@Test
+void q2_setLeadingCoefficientToZeroSkipsInternalZeros() {
+    // 4 + 0x + 0x^2 + 5x^3 -> setting x^3 to 0 should drop degree straight to 0
+    Polynomial p = new Polynomial(new double[]{4.0, 0.0, 0.0, 5.0});
+    assertEquals(3, p.getDegree());
+
+    p.setCoefficient(3, 0.0);
+    assertCoefficients(p, 4.0);
+    assertEquals(0, p.getDegree());
+    assertEquals(0.0, p.getCoefficient(3));
+}
+
+@Test
+void q2_setAllCoefficientsToZeroYieldsZeroPolynomial() {
+    Polynomial p = new Polynomial(new double[]{1.0, 2.0});
+
+    p.setCoefficient(1, 0.0); // becomes constant 1.0
+    assertEquals(0, p.getDegree());
+    assertCoefficients(p, 1.0);
+
+    p.setCoefficient(0, 0.0); // becomes zero polynomial 0.0
+    assertEquals(0, p.getDegree());
+    assertCoefficients(p, 0.0);
+}
+
+@Test
+void q2_setCoefficientOnZeroPolynomial() {
+    Polynomial p = new Polynomial();
+
+    // Setting index 0 to a non-zero constant keeps degree 0
+    p.setCoefficient(0, 7.5);
+    assertEquals(0, p.getDegree());
+    assertCoefficients(p, 7.5);
+
+    // Setting a higher power grows the polynomial
+    p.setCoefficient(3, -2.0);
+    assertEquals(3, p.getDegree());
+    assertCoefficients(p, 7.5, 0.0, 0.0, -2.0);
+}
 
     // ------------------------------------------------------------ Question 2
 
