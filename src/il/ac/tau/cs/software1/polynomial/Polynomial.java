@@ -94,8 +94,12 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int maxdeg = Math.max(this.getDegree(), polynomial.getDegree());
+		double[] newCoefficients = new double[maxdeg + 1];
+		for(int i = 0; i <= maxdeg; i++) {// while max deg < this and poly deg sum, when it exceeds maxdeg it return 0 so sum works
+			newCoefficients[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+		return new Polynomial(newCoefficients);// constructor trims 0s anyways so no need to handle again
 	}
 
 	/*
@@ -104,8 +108,11 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] newCoefficients = new double[degree + 1];
+		for(int i = 0; i <= degree; i++) {
+			newCoefficients[i] = coefficients[i] * a;
+		}
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
