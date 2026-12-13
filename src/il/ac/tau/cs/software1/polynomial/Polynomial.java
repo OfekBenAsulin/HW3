@@ -25,9 +25,9 @@ public class Polynomial {
 	public Polynomial(double[] coefficients) {
 		for(int i = coefficients.length - 1; i > 0; i--) {
 			if(coefficients[i] != 0) {
-				degree = i-1;
-				this.coefficients = new double[i];
-				System.arraycopy(coefficients, 0, this.coefficients, 0, i);
+				degree = i;
+				this.coefficients = new double[i+1];
+				System.arraycopy(coefficients, 0, this.coefficients, 0, i+1);
 				break;
 			}
 		}
