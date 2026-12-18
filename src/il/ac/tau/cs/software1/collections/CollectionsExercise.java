@@ -1,5 +1,6 @@
 package il.ac.tau.cs.software1.collections;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -11,9 +12,24 @@ public class CollectionsExercise {
 	 * @post: the given list and the maps in it are not changed
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
-		// TODO: implement
-		return null;
-	}
+    Map<Character, Map<String, Integer>> counts = new HashMap<>();
+    Map<Character, Integer> max = new HashMap<>();
+
+    for (Map<Character, Set<String>> map : mapsList) {
+        for (Map.Entry<Character, Set<String>> entry : map.entrySet()) {
+            Character key = entry.getKey();
+            max.putIfAbsent(key, 0); // handles keys mapped only to empty sets
+            Map<String, Integer> strCounts = counts.computeIfAbsent(key, k -> new HashMap<>());
+
+            for (String value : entry.getValue()) {
+                int newCount = strCounts.merge(value, 1, Integer::sum);
+                max.merge(key, newCount, Math::max);
+            }
+        }
+    }
+    return max;
+}
+	
 
 	/*
 	 * @pre: p is a prime number
