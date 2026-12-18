@@ -46,6 +46,43 @@ class CollectionsExerciseTest {
         // 'x' is mapped to "a" in all three dictionaries, and 'y' to three different strings
         assertEquals(Map.of('x', 3, 'y', 1), CollectionsExercise.processDicts(mapsList));
     }
+    @Test
+void q14_keyMappedOnlyToEmptySets() {
+    List>> mapsList = List.of(
+        Map.of('a', Set.of(), 'b', Set.of("hello")),
+        Map.of('a', Set.of(), 'c', Set.of())
+    );
+
+    assertEquals(Map.of('a', 0, 'b', 1, 'c', 0), CollectionsExercise.processDicts(mapsList));
+}
+
+@Test
+void q14_emptyListAndEmptyDictionaries() {
+    assertEquals(Map.of(), CollectionsExercise.processDicts(List.of()));
+    assertEquals(Map.of(), CollectionsExercise.processDicts(List.of(Map.of(), Map.of())));
+}
+
+@Test
+void q14_keyWithBothEmptyAndNonEmptySets() {
+    List>> mapsList = List.of(
+        Map.of('a', Set.of()),
+        Map.of('a', Set.of("x")),
+        Map.of('a', Set.of())
+    );
+
+    assertEquals(Map.of('a', 1), CollectionsExercise.processDicts(mapsList));
+}
+
+@Test
+void q14_singleDictionaryAndTies() {
+    List>> mapsList = List.of(
+        Map.of('a', Set.of("one", "two"), 'b', Set.of("three")),
+        Map.of('a', Set.of("one", "two"), 'b', Set.of("four"))
+    );
+
+    // 'a' has a tie (both "one" and "two" appear 2 times); max is still 2
+    assertEquals(Map.of('a', 2, 'b', 1), CollectionsExercise.processDicts(mapsList));
+}
 
     // ----------------------------------------------------------- Question 15
 
