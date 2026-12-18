@@ -37,7 +37,15 @@ public class CollectionsExercise {
 	 * @post: lst is not changed
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
-		return null;
+		List<Integer> sortedList = new java.util.ArrayList<>(lst);
+		java.util.Collections.sort(sortedList, weirdComparator(p));
+		return sortedList;
+	}
+	private static java.util.Comparator<Integer> weirdComparator(int p) {
+		return (a, b) -> {
+			int modA = a % p;
+			int modB = b % p;
+				return Double.compare(Math.cos(modA), Math.cos(modB));
+		};
 	}
 }

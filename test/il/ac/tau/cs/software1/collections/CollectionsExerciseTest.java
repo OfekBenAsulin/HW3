@@ -104,4 +104,33 @@ void q14_singleDictionaryAndTies() {
         assertEquals(List.of(5, 4, 3, 2, 1), numbers);
         assertNotSame(numbers, sorted);
     }
+    @Test
+void q15_emptyAndSingleElement() {
+    assertEquals(List.of(), CollectionsExercise.weirdSort(List.of(), 7));
+    assertEquals(List.of(42), CollectionsExercise.weirdSort(List.of(42), 7));
+}
+
+@Test
+void q15_stabilityWithMultipleTies() {
+    // All have remainder 3 mod 7; order must stay 17, 3, 24, 10
+    List<Integer> numbers = List.of(17, 3, 24, 10);
+    assertEquals(List.of(17, 3, 24, 10), CollectionsExercise.weirdSort(numbers, 7));
+}
+
+@Test
+void q15_smallestPrimeP2() {
+    // Remainders mod 2: 0, 1, 0, 1, 0 -> cos(1) < cos(0), ties keep original order
+    List<Integer> numbers = List.of(0, 1, 2, 3, 4);
+    assertEquals(List.of(1, 3, 0, 2, 4), CollectionsExercise.weirdSort(numbers, 2));
+}
+
+@Test
+void q15_zerosAndMultiplesOfP() {
+    // Every element has remainder 0 mod 5, so order must be unchanged
+    List<Integer> numbers = List.of(15, 0, 25, 5, 10);
+    List<Integer> sorted = CollectionsExercise.weirdSort(numbers, 5);
+
+    assertEquals(List.of(15, 0, 25, 5, 10), sorted);
+    assertNotSame(numbers, sorted);
+}
 }
