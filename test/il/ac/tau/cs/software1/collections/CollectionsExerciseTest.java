@@ -48,10 +48,10 @@ class CollectionsExerciseTest {
     }
     @Test
 void q14_keyMappedOnlyToEmptySets() {
-    List>> mapsList = List.of(
-        Map.of('a', Set.of(), 'b', Set.of("hello")),
-        Map.of('a', Set.of(), 'c', Set.of())
-    );
+    var mapsList = List.of(
+    Map.of('a', Set.of(), 'b', Set.of("hello")),
+    Map.of('a', Set.of(), 'c', Set.of())
+);
 
     assertEquals(Map.of('a', 0, 'b', 1, 'c', 0), CollectionsExercise.processDicts(mapsList));
 }
@@ -64,21 +64,20 @@ void q14_emptyListAndEmptyDictionaries() {
 
 @Test
 void q14_keyWithBothEmptyAndNonEmptySets() {
-    List>> mapsList = List.of(
-        Map.of('a', Set.of()),
-        Map.of('a', Set.of("x")),
-        Map.of('a', Set.of())
-    );
+    var mapsList = List.of(
+    Map.of('a', Set.of(), 'b', Set.of("hello")),
+    Map.of('a', Set.of(), 'c', Set.of())
+);
 
     assertEquals(Map.of('a', 1), CollectionsExercise.processDicts(mapsList));
 }
 
 @Test
 void q14_singleDictionaryAndTies() {
-    List>> mapsList = List.of(
-        Map.of('a', Set.of("one", "two"), 'b', Set.of("three")),
-        Map.of('a', Set.of("one", "two"), 'b', Set.of("four"))
-    );
+    var mapsList = List.of(
+    Map.of('a', Set.of(), 'b', Set.of("hello")),
+    Map.of('a', Set.of(), 'c', Set.of())
+);
 
     // 'a' has a tie (both "one" and "two" appear 2 times); max is still 2
     assertEquals(Map.of('a', 2, 'b', 1), CollectionsExercise.processDicts(mapsList));
